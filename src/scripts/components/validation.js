@@ -23,36 +23,37 @@ const setEventListeners = (formElement, settings) => {
 const toggleButtonState = (inputList, buttonElement, settings) => {
   if (hasInvalidInput(inputList)) {
     disableSubmitButton(buttonElement, settings);
-  } 
-  else {
+  } else {
     enableSubmitButton(buttonElement, settings);
   }
 };
 
 const checkInputValidity = (formElement, inputElement, settings) => {
   if (inputElement.validity.patternMismatch) {
-    inputElement.setCustomValidity(inputElement.dataset.errorMessage);
-  } 
-  else {
+    inputElement.setCustomValidity(inputElement.dataset.errorMessage || '');
+  } else {
     inputElement.setCustomValidity('');
   }
   
   if (!inputElement.validity.valid) {
     showInputError(formElement, inputElement, inputElement.validationMessage, settings);
-  } 
-  else {
+  } else {
     hideInputError(formElement, inputElement, settings);
   }
 };
 
 const disableSubmitButton = (buttonElement, settings) => {
-  buttonElement.classList.add(settings.inactiveButtonClass);
-  buttonElement.disabled = true;
+  if (buttonElement) {
+    buttonElement.classList.add(settings.inactiveButtonClass);
+    buttonElement.disabled = true;
+  }
 };
 
 const enableSubmitButton = (buttonElement, settings) => {
-  buttonElement.classList.remove(settings.inactiveButtonClass);
-  buttonElement.disabled = false;
+  if (buttonElement) {
+    buttonElement.classList.remove(settings.inactiveButtonClass);
+    buttonElement.disabled = false;
+  }
 };
 
 const hasInvalidInput = (inputList) => {
@@ -64,17 +65,21 @@ const hasInvalidInput = (inputList) => {
 const showInputError = (formElement, inputElement, errorMessage, settings) => {
   const errorElement = formElement.querySelector(`#${inputElement.id}-error`);
   
-  inputElement.classList.add(settings.inputErrorClass);
-  errorElement.textContent = errorMessage;
-  errorElement.classList.add(settings.errorClass);
+  if (errorElement) {
+    inputElement.classList.add(settings.inputErrorClass);
+    errorElement.textContent = errorMessage;
+    errorElement.classList.add(settings.errorClass);
+  }
 };
 
 const hideInputError = (formElement, inputElement, settings) => {
   const errorElement = formElement.querySelector(`#${inputElement.id}-error`);
   
-  inputElement.classList.remove(settings.inputErrorClass);
-  errorElement.textContent = '';
-  errorElement.classList.remove(settings.errorClass);
+  if (errorElement) {
+    inputElement.classList.remove(settings.inputErrorClass);
+    errorElement.textContent = '';
+    errorElement.classList.remove(settings.errorClass);
+  }
 };
 
 export const clearValidation = (formElement, settings) => {
